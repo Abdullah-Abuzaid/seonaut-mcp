@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "seonaut-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Unofficial MCP server that gives AI agents read-only access to SEOnaut crawl results, with SEOnaut's own users as accounts."
 readme = "README.md"
 license = "MIT"

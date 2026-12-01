@@ -131,19 +131,24 @@ claude mcp add --transport http seonaut https://mcp.example.com/mcp \
 }
 ```
 
-**Clients that only start local (stdio) servers** can use a stdio-to-HTTP bridge such as
-[`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+**Clients or registries that only start local (stdio) servers** can use the built-in bridge. It runs on the
+user's machine, needs no database, and forwards tool calls to the remote server with the token
+(`--token`, or the `SEONAUT_MCP_TOKEN` environment variable):
 
 ```json
 {
   "mcpServers": {
     "seonaut": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.example.com/mcp", "--header", "Authorization: Bearer ${SEONAUT_MCP_TOKEN}"]
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/Abdullah-Abuzaid/seonaut-mcp@v0.2.0",
+               "seonaut-mcp", "bridge", "https://mcp.example.com/mcp", "--token", "<token>"]
     }
   }
 }
 ```
+
+A wrong token or address stops the bridge at start with one line, for example
+`The server refused the token (HTTP 401): Invalid token`.
 
 ## Configuration
 

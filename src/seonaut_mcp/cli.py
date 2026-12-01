@@ -101,6 +101,12 @@ def cmd_check(_args: argparse.Namespace) -> None:
         print("Note: this SEOnaut version differs from the one this release was tested with.")
 
 
+def cmd_bridge(args: argparse.Namespace) -> None:
+    from .bridge import main as bridge_main
+
+    bridge_main(args.url, args.token, args.timeout)
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="seonaut-mcp", description="MCP server for SEOnaut")
     parser.add_argument("--version", action="version", version=f"seonaut-mcp {__version__}")
@@ -119,6 +125,14 @@ def main(argv: list[str] | None = None) -> None:
     check = token_sub.add_parser("check", help="Check a token")
     check.add_argument("token")
     check.set_defaults(func=cmd_token_check)
+
+    bridge = sub.add_parser(
+        "bridge", help="Connect a stdio MCP client to a remote seonaut-mcp server (no database needed)"
+    )
+    bridge.add_argument("url", help="The remote server's MCP endpoint, e.g. https://mcp.example.com/mcp")
+    bridge.add_argument("--token", help="Bearer token (default: the SEONAUT_MCP_TOKEN environment variable)")
+    bridge.add_argument("--timeout", type=float, default=120.0, help="HTTP timeout in seconds")
+    bridge.set_defaults(func=cmd_bridge)
 
     args = parser.parse_args(argv)
     if not getattr(args, "func", None):
